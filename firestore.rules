@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Conteúdo da página: o cliente lê para o tempo real. Escrita NUNCA vem do
+    // cliente (tudo passa por Server Action + Admin SDK), então pode ser negada.
+    match /gifts/{giftId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Nome e telefone dos convidados: só o Admin SDK enxerga. Nem leitura.
+    match /guests/{guestId} {
+      allow read, write: if false;
+    }
+
+    // Qualquer coleção futura nasce fechada.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

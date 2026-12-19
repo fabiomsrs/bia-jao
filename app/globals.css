@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 é CSS-first: o tema vive aqui, não num tailwind.config.js.
+ * Paleta quente (areia + terracota) para um convite de casa nova.
+ */
+@theme {
+  --color-areia-50: #fdfaf7;
+  --color-areia-100: #f8f2ea;
+  --color-areia-200: #ecdfd2;
+  --color-areia-300: #dcc7b3;
+  --color-areia-400: #bfa088;
+
+  --color-terra-400: #cd8a68;
+  --color-terra-500: #b96e4a;
+  --color-terra-600: #9c5535;
+  --color-terra-700: #7c4227;
+
+  --color-oliva-500: #6d7a58;
+  --color-oliva-600: #576149;
+
+  --color-tinta-700: #4a3f36;
+  --color-tinta-800: #3a322b;
+  --color-tinta-900: #2a241f;
+}
+
+/*
+ * No v4 a cor padrão de `border` mudou de gray-200 para `currentColor`, então uma
+ * borda sem cor explícita "vaza" a cor do texto. Este padrão evita o bug visual nº 1
+ * de quem traz código do v3 — e qualquer `border-<cor>` continua sobrescrevendo.
+ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-areia-200);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-areia-50);
+    color: var(--color-tinta-900);
+    /*
+     * Nome próprio para a variável do next/font, em vez de `--font-sans`: reusar o
+     * nome do tema do Tailwind cria uma disputa de especificidade entre o `:root`
+     * emitido pelo @theme e a classe que o next/font coloca no <html>.
+     */
+    font-family: var(--font-corpo), system-ui, -apple-system, sans-serif;
+  }
+}
